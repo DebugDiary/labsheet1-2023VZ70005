@@ -10,22 +10,22 @@ pipeline {
 
         stage('Test') {
             steps {
-                // 1. Create a virtual environment named 'venv'
-                // This forces Python to create a fresh workspace with its own pip
+                // Create virtual env
                 sh 'python3 -m venv venv'
-                
-                // 2. Install pytest inside that virtual environment
-                // We access the new pip directly via ./venv/bin/pip
+                // Install pytest
                 sh './venv/bin/pip install pytest'
-                
-                // 3. Run the tests using the virtual environment's pytest
+                // Run tests
                 sh './venv/bin/pytest test_calculator.py'
             }
         }
 
         stage('Package') {
             steps {
-                sh 'python3 setup.py bdist_wheel'
+                // Install the 'wheel' package required for building
+                sh './venv/bin/pip install wheel'
+                
+                // Run setup.py using the virtual environment's python
+                sh './venv/bin/python3 setup.py bdist_wheel'
             }
         }
     }
