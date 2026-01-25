@@ -1,27 +1,8 @@
-pipeline {
-    agent any
-
-    stages {
-        stage('Checkout') {
+stage('Test') {
             steps {
-                // Checkout code from your specific repository
-                git branch: 'main', url: 'https://github.com/DebugDiary/labsheet1-2023VZ70005.git'
+                // Use python3 -m pip to ensure we use the correct pip
+                // Added --break-system-packages just in case the lab environment is strict
+                sh 'python3 -m pip install pytest --break-system-packages || python3 -m pip install pytest' 
+                sh 'python3 -m pytest test_calculator.py' 
             }
         }
-
-        stage('Test') {
-            steps {
-                // Install pytest and run the tests from Step A [cite: 44]
-                sh 'pip install pytest'
-                sh 'pytest test_calculator.py' 
-            }
-        }
-
-        stage('Package') {
-            steps {
-                // Package the python file into a wheel file under dist folder 
-                sh 'python3 setup.py bdist_wheel'
-            }
-        }
-    }
-}
