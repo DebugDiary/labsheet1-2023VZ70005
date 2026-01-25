@@ -11,3 +11,5 @@ def test_multiply():
 
 def test_divide():
     assert calculator.divide(6, 2) == 3
+
+# Auto-trigger test for Task 3
